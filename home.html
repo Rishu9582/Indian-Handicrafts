@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home page</title>
+    <style>
+        /* ===== HERO SECTION ===== */
+
+.hero-section {
+    min-height: 470px;
+
+    background:
+    linear-gradient(
+        rgba(25, 20, 15, 0.35),
+        rgba(25, 20, 15, 0.50)
+    ),
+    url("images/hero-handicraft.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 45px 20px;
+    box-sizing: border-box;
+}
+
+.hero-content {
+    max-width: 800px;
+    color: white;
+}
+
+.hero-label {
+    display: inline-block;
+    color: #f5d49b;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin: 10px 0 18px;
+    color: white;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: #f5d49b;
+}
+
+.hero-subtitle {
+    font-size: 19px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.hero-description {
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: #f5f0e9;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: #a66b43;
+    color: white;
+    text-decoration: none;
+
+    padding: 14px 32px;
+    border-radius: 5px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: #70452f;
+    transform: translateY(-3px);
+}
+
+
+/* ===== WELCOME SECTION ===== */
+
+.welcome-section {
+    background: #f8f5ed;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.welcome-section span {
+    color: #a66b43;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.welcome-section h2 {
+    color: #075b9e;
+    font-size: 30px;
+    margin: 13px 0;
+}
+
+.welcome-section p {
+    max-width: 700px;
+    margin: auto;
+    color: #665b50;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* ===== MOBILE RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+
+    .hero-section {
+        min-height: 400px;
+        padding: 35px 18px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-subtitle {
+        font-size: 16px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-label {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .welcome-section h2 {
+        font-size: 24px;
+    }
+}
+.progress{
+    background-color : red;
+    height : 2px;
+    animation : load;
+}
+@keyframes load{
+    0%{
+        width : 0;
+    }
+    50%{
+        width : 60vw;
+    }
+    100%{
+        width : 100vw
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="progress"></div>
+    <!-- HOME PAGE HERO SECTION -->
+
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+            THE ART OF INDIAN CRAFTSMANSHIP
+        </span>
+
+        <h1>
+            Discover the Beauty of
+            <span>Handmade Art</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            Tradition in Every Hand, Beauty in Every Creation.
+        </p>
+
+        <p class="hero-description">
+            Explore unique Indian handicrafts, beautiful
+            pottery and traditional textiles. Bring home
+            the charm of handmade art and celebrate
+            the creativity of skilled artisans.
+        </p>
+
+        <a href="#shop" class="hero-btn">
+            Explore Collection
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- INTRODUCTION SECTION -->
+
+<section class="welcome-section">
+
+    <span>WELCOME TO HAATHKALA</span>
+
+    <h2>Where Tradition Meets Creativity</h2>
+
+    <p>
+        Discover a beautiful collection of traditional
+        Indian handicrafts, thoughtfully presented
+        for those who appreciate art, culture and
+        handmade creations.
+    </p>
+
+</section>
+<script>
+
+// 1. PAGE LOAD MESSAGE
+
+window.addEventListener("load", function() {
+
+    console.log("Welcome to HAATHKALA!");
+
+});
+
+
+// 2. EXPLORE COLLECTION BUTTON
+
+let exploreButton = document.querySelector(".hero-btn");
+
+exploreButton.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    document.querySelector(".welcome-section")
+    .scrollIntoView({
+        behavior: "smooth"
+    });
+
+    alert("Welcome to HAATHKALA! Explore our handmade art collection.");
+
+});
+
+
+// 3. DYNAMIC WELCOME HEADING
+
+let heading = document.querySelector(".welcome-section h2");
+
+let messages = [
+    "Where Tradition Meets Creativity",
+    "Celebrate Indian Handicrafts",
+    "Discover the Beauty of Handmade Art"
+];
+
+let index = 0;
+
+setInterval(function() {
+
+    index = (index + 1) % messages.length;
+
+    heading.innerText = messages[index];
+
+}, 4000);
+
+
+// 4. CURRENT DATE AND TIME
+
+let currentDate = new Date();
+
+console.log("Current Date: " + currentDate.toLocaleDateString());
+
+console.log("Current Time: " + currentDate.toLocaleTimeString());
+
+
+// 5. HERO SECTION INTERACTION
+
+let heroLabel = document.querySelector(".hero-label");
+
+heroLabel.addEventListener("click", function() {
+
+    alert("HAATHKALA celebrates the beauty of Indian craftsmanship!");
+
+});
+
+
+// 6. WELCOME SECTION INTERACTION
+
+let welcomeSection = document.querySelector(".welcome-section");
+
+welcomeSection.addEventListener("dblclick", function() {
+
+    alert("Thank you for visiting HAATHKALA!");
+
+});
+
+</script>
+</body>
+</html>

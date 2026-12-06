@@ -1,0 +1,130 @@
+
+*{
+    margin: 0;
+    padding: 0;
+}
+:root{
+    --main-bg-color :#1f74ba;
+}
+header{
+    background-color : var(--main-bg-color);
+    font-family: "Roboto", sans-serif;
+    height : 10vh;
+}
+.progress{
+    background-color : red;
+    height : 2px;
+    animation : load 1s ease-in-out 1;
+}
+@keyframes load{
+    0%{
+        width : 0;
+    }
+    50%{
+        width : 60vw;
+    }
+    100%{
+        width : 100vw;
+    }
+}
+nav{
+    display : flex;
+}
+
+.logo{
+    display : flex;
+    align-items : center;
+}
+
+.logo img{
+    height : 5vh;
+    width : 10vw;
+    padding : 0 25px;
+}
+
+nav ul{
+    display : flex;
+    justify-content : flex-start;
+    align-items : center;
+    height : 58px;
+
+}
+
+nav ul li{
+    list-style : none;
+    padding : 0 10px;
+}
+
+nav ul li a{
+    color : white;
+    text-decoration : none;
+}
+nav ul li a:hover{
+    color : white;
+    font-weight : bolder;
+}
+.search{
+    display : flex;
+    justify-content : center;
+    align-items : center;
+}
+.search input{
+    height : 27px;
+    width : 30vw;
+    border-radius : 5px;
+    margin : 0 16 0 56px;
+    padding : 0 12px;
+}
+.slider{
+    /* margin: auto; */
+  width: 80vw;
+  overflow: hidden;
+  height: 48vh;
+  margin : 7px auto;
+  overflow : hidden;
+}
+.card{
+    max-width: 91vw;
+  margin: auto;
+  font-family: "Roboto", sans-serif;
+}
+
+.cards{
+    display : flex;
+    flex-direction : row;
+    /* align-items : center; */
+    /* justify-content : center; */
+    overflow : hidden;
+}
+.card-item{
+    width: 10vw;
+  display: inline-flex;
+  /* dlex-direction: coulumn; */
+  flex-direction: column;
+  margin : 0 15px;
+  cursor : pointer;
+}
+.i1:hover{
+    font-style : bolder;
+    background-color : red;
+
+}
+.card-item:hover{
+    font-weight : bolder;
+}
+.card h2{
+    font-family: "Roboto", sans-serif;
+}
+
+.container{
+    min-height : calc(100vh - 58px - 12vh);
+}
+footer{
+    background-color : var(--main-bg-color);
+    color : white;
+    height : 10vh;
+    display : flex;
+    justify-content : center;
+    align-items : center;
+    font-family: "Roboto", sans-serif;
+}
